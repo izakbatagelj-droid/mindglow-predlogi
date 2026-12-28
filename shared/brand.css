@@ -1,0 +1,113 @@
+/* Skupni temelji znamke MindGlow: napis v Fraunces z zlato piko nad »i« in dostopnost */
+
+.mg-logo {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none;
+  color: inherit;
+  line-height: 1;
+}
+
+.mg-logo .mg-i {
+  position: relative;
+  display: inline-block;
+}
+
+.mg-logo .mg-i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.08em;
+  width: 0.165em;
+  height: 0.165em;
+  border-radius: 50%;
+  background: #E8A33D;
+  transform: translateX(-50%);
+}
+
+/* Skok na glavno vsebino (za tipkovnico) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.65rem 1rem;
+  background: #3B2A1E;
+  color: #F7F3EC;
+  border: 2px solid #E8A33D;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* Osnovna struktura za foto-okvire (slika se samodejno prikaže, ko jo shraniš v assets/) */
+.photo-frame {
+  position: relative;
+  margin: 0;
+  aspect-ratio: var(--photo-ratio, 4 / 3);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.photo-frame__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.photo-frame.has-photo .photo-frame__img {
+  opacity: 1;
+}
+
+.photo-frame.has-photo .photo-frame__placeholder {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photo-frame__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 1.5rem;
+  max-width: 30ch;
+}
+
+.photo-frame__label {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.photo-frame__hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  opacity: 0.68;
+}
+
+/* Zaslonski bralniki */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

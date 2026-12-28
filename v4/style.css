@@ -1,0 +1,568 @@
+/* MindGlow v4 — »Papir«: topla tiskovina na kraft papirju, velika tipografija, skoraj brez učinkov */
+
+:root {
+  --kraft: #EAE0CF;
+  --kraft-light: #F3ECE0;
+  --kraft-deep: #DFD2BC;
+  --ink: #3B2A1E;
+  --ink-soft: #5C4636;
+  --gold: #E8A33D;
+  --ochre: #7A480B;
+  --rule: rgba(59, 42, 30, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--kraft);
+  background-image:
+    radial-gradient(rgba(59, 42, 30, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(59, 42, 30, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-variant-numeric: oldstyle-nums;
+  font-size: 1.03rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.paper-sheet {
+  width: min(980px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 1.5rem 0 3.5rem;
+}
+
+/* Glava tiskovine */
+.masthead {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0.75rem 0 1.25rem;
+}
+
+.masthead__meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1rem;
+}
+
+.masthead__main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.masthead .mg-logo {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+}
+
+.paper-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.paper-nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.paper-nav a:hover, .paper-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .masthead__meta { font-size: 0.68rem; padding-bottom: 0.5rem; margin-bottom: 0.65rem; }
+  .paper-nav a:not(:last-child) { display: none; }
+}
+.p-sec {
+  padding: clamp(2.1rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.p-hero { padding-top: clamp(1.75rem, 3.8vw, 2.75rem); }
+.p-sec--last { border-bottom: 2px solid var(--ink); }
+
+.kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin: 0 0 0.85rem;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-variation-settings: "opsz" 72, "SOFT" 55;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.display-title {
+  font-size: clamp(2.1rem, 5.1vw, 3.7rem);
+  line-height: 1.16;
+  max-width: 19ch;
+  margin-bottom: 1.5rem;
+}
+
+h2 { font-size: clamp(1.85rem, 3.8vw, 2.75rem); }
+h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+
+p { margin: 0 0 1rem; }
+
+/* Hero */
+.hero-spread,
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 780px) {
+  .hero-spread { grid-template-columns: 1.05fr 0.95fr; gap: 3rem; }
+  .two-col { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+
+.drop-lead {
+  font-size: clamp(1.08rem, 2.2vw, 1.2rem);
+  line-height: 1.62;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+.status-line {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 1.25rem 0 1.75rem;
+}
+
+.link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .link-actions .pbtn { width: 100%; }
+}
+
+/* Gumbi (brez senc in sijaja) */
+.pbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.72rem 1.25rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+.pbtn--ink { background: var(--ink); color: var(--kraft-light); }
+.pbtn--ink:hover { background: #261A12; }
+
+.pbtn--plain { background: transparent; color: var(--ink); }
+.pbtn--plain:hover { background: var(--kraft-deep); }
+.pbtn:active { transform: translateY(1px); }
+
+.p-clear {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.p-clear:hover { background: var(--kraft-deep); }
+
+.pbtn:focus-visible,
+input:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
+
+/* Foto okviri v slogu tiskovine */
+.photo-frame {
+  background: var(--kraft-light);
+  border: 1px solid var(--ink);
+  color: var(--ink-soft);
+}
+
+.wide-plate {
+  margin-top: 2.25rem;
+}
+
+/* 3 koraki */
+.editorial-steps {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+@media (min-width: 740px) {
+  .editorial-steps { grid-template-columns: repeat(3, 1fr); gap: 2.25rem; }
+}
+
+.editorial-steps li {
+  border-top: 1.5px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.editorial-steps .e-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--ochre);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.editorial-steps p { font-size: 0.96rem; color: var(--ink-soft); margin: 0; }
+
+/* Kolo misli v slogu natisnjenega lista */
+.print-wheel {
+  border: 1.5px solid var(--ink);
+  background: var(--kraft-light);
+  margin-top: 1.5rem;
+}
+
+.print-wheel:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
+
+.print-wheel__face {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.75rem;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+}
+
+.print-wheel__num {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--ochre);
+  margin-bottom: 1rem;
+}
+
+.print-wheel__quote {
+  margin: 0 auto;
+  max-width: 22ch;
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: "opsz" 96, "SOFT" 60;
+  font-size: clamp(1.85rem, 4.4vw, 3.1rem);
+  line-height: 1.18;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.print-wheel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+
+.print-dot {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  min-width: 2.4rem;
+  min-height: 2.3rem;
+  padding: 0.36rem 0.54rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.print-dot[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--kraft-light);
+  border-color: var(--ink);
+}
+
+.print-wheel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.9rem 1.15rem;
+}
+
+@media (max-width: 480px) {
+  .print-wheel__count { order: -1; width: 100%; text-align: center; }
+  .print-wheel__bar .pbtn { flex: 1; padding: 0.65rem 0.8rem; }
+}
+
+.print-wheel__count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* Napiši svojo misel */
+.p-label {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
+}
+
+.p-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.72rem 0.9rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--kraft-light);
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;
+}
+
+input[aria-invalid="true"] {
+  border-color: #A63A2B;
+  box-shadow: 0 0 0 2px rgba(166, 58, 43, 0.18);
+}
+
+.p-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ochre);
+  white-space: nowrap;
+}
+
+.p-small {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin: 0.55rem 0 0;
+}
+
+.wall-plate {
+  background: var(--kraft-light);
+  border: 1.5px solid var(--ink);
+  padding: 0.85rem;
+  text-align: center;
+}
+
+.wall-plate__inner {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  padding: 1.75rem;
+  background: radial-gradient(circle, rgba(232, 163, 61, 0.28) 0%, rgba(38, 26, 18, 0.96) 74%);
+  border: 1px solid var(--ink);
+}
+
+.wall-plate__quote {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  line-height: 1.2;
+  margin: 0;
+  color: #FFF5E2;
+  overflow-wrap: anywhere;
+}
+
+.wall-plate__cap {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+/* Komplet */
+.stamp-note {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  border: 1px solid var(--ink);
+  padding: 0.35rem 0.7rem;
+  margin: 0.5rem 0 1.25rem;
+  background: var(--kraft-light);
+}
+
+.print-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.print-list li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.print-list strong {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.06rem;
+}
+
+.print-list span { font-size: 0.94rem; color: var(--ink-soft); }
+
+/* O naju */
+.lead-italic {
+  font-style: italic;
+  font-size: 1.14rem;
+  margin-bottom: 0.85rem;
+}
+
+.authors {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 520px) {
+  .authors { grid-template-columns: 1fr 1fr; }
+}
+.authors dt { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.15rem; }
+.authors dd { margin: 0.15rem 0 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 0.88rem; color: var(--ink-soft); }
+
+/* FAQ */
+.print-faq { margin-top: 1.5rem; }
+.print-faq details {
+  border-top: 1px solid var(--rule);
+  padding: 1.1rem 0;
+}
+.print-faq details:last-child { border-bottom: 1px solid var(--rule); }
+.print-faq summary {
+  cursor: pointer;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.12rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.print-faq summary:hover { color: var(--ochre); }
+.print-faq summary::-webkit-details-marker { display: none; }
+.print-faq summary::after { content: "+"; font-family: 'IBM Plex Mono', monospace; color: var(--ochre); }
+.print-faq details[open] summary::after { content: "−"; }
+.print-faq p { margin: 0.7rem 0 0; color: var(--ink-soft); max-width: 62ch; }
+
+/* Obrazec */
+.narrow-p { max-width: 56ch; }
+.print-form { max-width: 640px; }
+
+.p-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+@media (min-width: 560px) {
+  .p-form-row { grid-template-columns: 1fr 1fr; }
+}
+
+.p-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.25rem;
+  cursor: pointer;
+}
+.p-check input {
+  margin-top: 0.25rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.p-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.p-actions .p-small { margin: 0; }
+
+.p-status {
+  margin: 1.15rem 0 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--gold);
+  background: var(--kraft-light);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+.p-status[data-state="error"] { border-left-color: #A63A2B; }
+
+/* Noga */
+.colophon {
+  padding-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.colophon .mg-logo { font-size: 1.45rem; margin-bottom: 0.45rem; }
+.colophon__links {
+  display: flex;
+  gap: 1.25rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+.colophon__links a { color: var(--ink); text-decoration: none; }
+.colophon__links a:hover { text-decoration: underline; }
+
+@media print {
+  .paper-nav, .link-actions, .print-wheel__bar, .print-form { display: none; }
+  body { background: #FFFFFF; background-image: none; }
+}

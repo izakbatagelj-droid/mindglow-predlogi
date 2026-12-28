@@ -1,0 +1,629 @@
+/* MindGlow v2 — »Soba«: celozaslonska temna stena in topel krog svetlobe */
+
+:root {
+  --bg: #140E0A;
+  --bg-elevated: #1D150F;
+  --walnut: #2A1E15;
+  --brown: #3B2A1E;
+  --gold: #E8A33D;
+  --gold-soft: #F5C97B;
+  --cream: #F7F3EC;
+  --muted: #C9BBA9;
+  --line: rgba(247, 243, 236, 0.12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: min(1080px, 100% - 2.5rem);
+  margin: 0 auto;
+}
+.container.narrow {
+  width: min(740px, 100% - 2.5rem);
+}
+
+/* Zgornja vrstica */
+.room-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(20, 14, 10, 0.97);
+  border-bottom: 1px solid var(--line);
+}
+
+.room-bar {
+  width: min(1160px, 100% - 2rem);
+  margin: 0 auto;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.room-header .mg-logo { font-size: 1.45rem; }
+
+.room-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.room-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.room-nav a:hover, .room-nav a:focus-visible { color: var(--cream); }
+
+.room-nav .room-cta {
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold-soft);
+}
+.room-nav .room-cta:hover {
+  background: var(--gold);
+  color: #1D140D;
+}
+
+@media (max-width: 700px) {
+  .room-nav a:not(.room-cta) { display: none; }
+}
+
+/* Celozaslonska temna stena */
+.wall-hero {
+  min-height: 100svh;
+  padding-top: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(circle at 50% 42%, rgba(232, 163, 61, 0.14) 0%, rgba(20, 14, 10, 1) 62%);
+}
+
+.wall-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 1.25rem 1rem 2.75rem;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.wall-stage:active { cursor: grabbing; }
+.wall-stage:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.spotlight {
+  width: min(440px, 82vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%,
+    rgba(250, 229, 186, 0.32) 0%,
+    rgba(232, 163, 61, 0.22) 38%,
+    rgba(232, 163, 61, 0.08) 62%,
+    rgba(20, 14, 10, 0) 76%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.75rem;
+  gap: 0.75rem;
+  transition: transform 0.24s ease;
+}
+
+.spotlight.is-click {
+  transform: scale(0.985);
+}
+
+.spotlight__num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-soft);
+}
+
+.spotlight__quote {
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: "opsz" 72, "SOFT" 45;
+  font-size: clamp(1.65rem, 3.9vw, 2.75rem);
+  line-height: 1.16;
+  color: #FFF6E6;
+  margin: 0;
+  max-width: 15ch;
+  text-wrap: balance;
+  text-shadow: 0 0 36px rgba(232, 163, 61, 0.42);
+  transition: opacity 0.16s ease;
+}
+
+.spotlight.is-click .spotlight__quote {
+  opacity: 0.4;
+}
+
+.spotlight__cue {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: #C7B7A5;
+  letter-spacing: 0.04em;
+}
+
+/* Rob mehanskega kolesa na dnu stene */
+.wheel-rim {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 76vw);
+  height: 22px;
+  overflow: hidden;
+  border-top: 1px solid rgba(232, 163, 61, 0.28);
+  border-radius: 999px 999px 0 0;
+}
+
+.wheel-rim__notches {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 5px;
+  transition: transform 0.25s ease;
+}
+
+.wheel-rim__notches span {
+  width: 2px;
+  height: 10px;
+  background: rgba(247, 243, 236, 0.26);
+  flex: 0 0 auto;
+}
+
+.wheel-rim__notches span.is-active {
+  background: var(--gold);
+  height: 14px;
+}
+
+/* Spodnji pas uvodne stene */
+.wall-footer-bar {
+  width: min(1160px, 100% - 2.5rem);
+  margin: 0 auto;
+  padding: 1.15rem 0 1.5rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: end;
+}
+
+@media (min-width: 720px) {
+  .wall-footer-bar {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.wall-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.wall-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.56;
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+.wall-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 860px) {
+  .wall-actions { align-items: flex-end; }
+}
+
+.wall-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.scroll-cue {
+  color: var(--gold-soft);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.scroll-cue:hover { text-decoration: underline; }
+
+/* Gumbi */
+.rbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.rbtn--gold {
+  background: var(--gold);
+  color: #1A110A;
+}
+.rbtn--gold:hover { background: var(--gold-soft); }
+
+.rbtn--ghost {
+  background: transparent;
+  color: var(--cream);
+  border-color: rgba(247, 243, 236, 0.3);
+}
+.rbtn--ghost:hover { border-color: var(--cream); }
+
+.rbtn:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Sekcije */
+.room-section {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+
+.room-section--elevated { background: var(--bg-elevated); }
+.room-section--walnut { background: var(--walnut); }
+
+h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-variation-settings: "opsz" 48, "SOFT" 45;
+  line-height: 1.18;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+h3 { font-size: 1.18rem; }
+
+.mono-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin: 0 0 0.7rem;
+}
+
+.muted { color: var(--muted); margin: 0 0 1rem; }
+.lead-light { font-size: 1.08rem; font-weight: 600; margin: 0 0 0.8rem; }
+.tiny-note { font-size: 0.85rem; color: #C7B7A5; margin: 0.5rem 0 0; }
+
+/* Napiši svojo misel */
+.custom-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 820px) {
+  .custom-split { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+
+.input-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.45rem;
+}
+
+.custom-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(247, 243, 236, 0.28);
+  background: #120C08;
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;
+}
+
+input[aria-invalid="true"] {
+  border-color: #E06A54;
+  box-shadow: 0 0 0 2px rgba(224, 106, 84, 0.25);
+}
+
+.mono-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--gold-soft);
+  white-space: nowrap;
+}
+
+.mini-wall {
+  background: radial-gradient(circle at 50% 50%, rgba(232, 163, 61, 0.12), #100B07 72%);
+  border: 1px solid rgba(232, 163, 61, 0.2);
+  border-radius: 16px;
+  padding: 2rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mini-wall__circle {
+  width: min(290px, 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 163, 61, 0.3) 0%, rgba(232, 163, 61, 0.08) 56%, transparent 74%);
+  display: grid;
+  place-items: center;
+  padding: 1.75rem;
+  text-align: center;
+}
+
+.mini-wall__text {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  color: #FFF5E2;
+  margin: 0;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+/* Kako deluje */
+.split-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+  align-items: end;
+}
+@media (min-width: 780px) {
+  .split-head { grid-template-columns: 1.2fr 0.8fr; }
+}
+
+.room-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 760px) {
+  .room-steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+.room-steps li {
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.room-steps .step-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.55rem;
+}
+
+.room-steps p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+.photo-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+@media (min-width: 720px) {
+  .photo-row { grid-template-columns: 0.78fr 1.22fr; }
+}
+
+.photo-frame {
+  border-radius: 12px;
+  border: 1px solid rgba(247, 243, 236, 0.18);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(232, 163, 61, 0.08), transparent 65%),
+    rgba(247, 243, 236, 0.025);
+  color: var(--muted);
+}
+
+/* Komplet & O naju */
+.kit-layout,
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .kit-layout { grid-template-columns: 1.15fr 0.85fr; }
+  .about-layout { grid-template-columns: 0.9fr 1.1fr; align-items: center; }
+}
+
+.room-kit-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.room-kit-list li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.75rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.room-kit-list .k-idx {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--gold);
+  padding-top: 0.15rem;
+}
+
+.room-kit-list strong { display: block; margin-bottom: 0.15rem; }
+.room-kit-list span { font-size: 0.93rem; color: var(--muted); }
+
+.room-team {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 520px) {
+  .room-team { grid-template-columns: 1fr 1fr; }
+}
+.room-team dt { font-family: 'Fraunces', Georgia, serif; font-size: 1.12rem; font-weight: 600; }
+.room-team dd { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
+
+/* FAQ */
+.room-faq { margin-top: 1.5rem; }
+.room-faq details {
+  border-top: 1px solid var(--line);
+  padding: 1.1rem 0;
+}
+.room-faq details:last-child { border-bottom: 1px solid var(--line); }
+.room-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.room-faq summary:hover { color: var(--gold-soft); }
+.room-faq summary::-webkit-details-marker { display: none; }
+.room-faq summary::after {
+  content: "+";
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--gold);
+}
+.room-faq details[open] summary::after { content: "−"; }
+.room-faq details p { margin: 0.7rem 0 0; color: var(--muted); }
+
+/* Obrazec */
+.room-form-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 580px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1.35rem;
+  cursor: pointer;
+}
+.check-row input {
+  margin-top: 0.25rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+
+.form-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.form-bottom .tiny-note { margin: 0; }
+
+.form-msg {
+  margin: 1.25rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: #271C14;
+  border-left: 3px solid var(--gold);
+  font-size: 0.92rem;
+}
+.form-msg[data-state="error"] { border-left-color: #E06A54; }
+
+/* Noga */
+.room-footer {
+  border-top: 1px solid var(--line);
+  padding: 2.25rem 0;
+  background: #0F0A07;
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.room-footer .mg-logo { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.footer-nav { display: flex; gap: 1.25rem; }
+.footer-nav a { color: var(--gold-soft); text-decoration: none; font-size: 0.9rem; }
+.footer-nav a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight, .spotlight__quote, .wheel-rim__notches, .rbtn { transition: none; }
+  .spotlight.is-click { transform: none; }
+  .spotlight.is-click .spotlight__quote { opacity: 1; }
+}

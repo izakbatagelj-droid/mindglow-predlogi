@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+  <title>Zasebnost — MindGlow (v3)</title>
+  <link rel="stylesheet" href="../shared/fonts/fonts.css">
+  <link rel="stylesheet" href="../shared/brand.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="manual-header">
+    <div class="sheet header-row">
+      <a class="mg-logo" href="./index.html" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+      <a class="mbtn mbtn--line" href="./index.html">← Nazaj na navodila</a>
+    </div>
+  </header>
+  <main class="sheet">
+    <section class="m-sec">
+      <div class="sec-rail">
+        <span class="sec-num">09</span>
+        <span class="sec-tag">ZASEBNOST</span>
+      </div>
+      <div class="sec-body">
+        <h1 id="p-naslov"></h1>
+        <p class="sec-lead" id="p-uvod"></p>
+        <div id="p-tocke"></div>
+        <p style="margin-top:2rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem"><a href="./index.html" style="color:var(--ink)">← Nazaj na navodila (v3)</a> · <a href="../index.html" style="color:var(--ink)">Vse 4 predloge</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="../shared/content.js"></script>
+  <script>
+    var z = window.MINDGLOW.zasebnost;
+    document.getElementById("p-naslov").textContent = z.naslov;
+    document.getElementById("p-uvod").textContent = z.uvod;
+    document.getElementById("p-tocke").innerHTML = z.tocke.map(function (t, i) {
+      return '<div style="padding:1.1rem 0;border-top:1px solid var(--rule)"><h2 style="font-size:1.25rem;margin-bottom:0.4rem">' + (i + 1) + '. ' + t.naslov + '</h2><p style="margin:0;color:var(--ink-soft);max-width:62ch">' + t.besedilo + '</p></div>';
+    }).join("");
+  </script>
+</body>
+</html>

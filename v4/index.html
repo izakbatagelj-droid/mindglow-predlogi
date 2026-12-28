@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#EAE0CF">
+  <meta name="description" content="MindGlow — namizni projektor misli v videzu orehovega lesa. Predlog v4: Papir.">
+  <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+  <title>MindGlow — Papir (v4)</title>
+  <link rel="stylesheet" href="../shared/fonts/fonts.css">
+  <link rel="stylesheet" href="../shared/brand.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#stran">Preskoči na vsebino</a>
+
+  <div class="paper-sheet">
+    <header class="masthead" id="vrh">
+      <div class="masthead__meta">
+        <span>SERŠ MARIBOR · JA SLOVENIJA</span>
+        <span>KOMPLET V RAZVOJU · [CENA]</span>
+      </div>
+      <div class="masthead__main">
+        <a class="mg-logo" href="#vrh" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+        <nav class="paper-nav" aria-label="Glavna navigacija">
+          <a href="#kako-deluje">Kako deluje</a>
+          <a href="#misli">Misli</a>
+          <a href="#komplet">Komplet</a>
+          <a href="#o-naju">O naju</a>
+          <a href="#obvesti-me">Obvesti me</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="stran">
+      <!-- 1. UVOD -->
+      <section class="p-sec p-hero" aria-labelledby="v4-hero-naslov">
+        <h1 id="v4-hero-naslov" class="display-title">Topla misel na steni. Brez telefona in zaslona.</h1>
+        <div class="hero-spread">
+          <div class="hero-col">
+            <p class="drop-lead" data-bind="znamka.kratekStavek"></p>
+            <p class="status-line" data-bind="znamka.statusRazvoja"></p>
+            <div class="link-actions">
+              <a class="pbtn pbtn--ink" href="#misli">Obrni kolo misli</a>
+              <a class="pbtn pbtn--plain" href="#obvesti-me">Vpiši se za obvestilo</a>
+            </div>
+          </div>
+          <div id="v4-hero-photo"></div>
+        </div>
+      </section>
+
+      <!-- 2. KAKO DELUJE -->
+      <section class="p-sec" id="kako-deluje" aria-labelledby="v4-kako-naslov">
+        <p class="kicker">Kako deluje</p>
+        <h2 id="v4-kako-naslov">Od škatle na mizi do jutranje navade.</h2>
+        <ol class="editorial-steps" id="v4-steps"></ol>
+        <div class="wide-plate" id="v4-projekcija-photo"></div>
+      </section>
+
+      <!-- 3. MISLI Z INTERAKTIVNIM KOLESOM -->
+      <section class="p-sec" id="misli" aria-labelledby="v4-misli-naslov">
+        <p class="kicker">Dvanajst misli na kolesu</p>
+        <h2 id="v4-misli-naslov">Vsako jutro zavrtiš kolo za en klik.</h2>
+
+        <div class="print-wheel" id="v4-wheel-box" tabindex="0" aria-label="Kolo misli, uporabi gumba ali tipki levo in desno">
+          <div class="print-wheel__face" aria-live="polite">
+            <span class="print-wheel__num" id="v4-wheel-num">I / XII</span>
+            <blockquote class="print-wheel__quote" id="v4-wheel-quote"></blockquote>
+            <div class="print-wheel__dots" id="v4-wheel-dots" role="tablist" aria-label="Izbira misli"></div>
+          </div>
+
+          <div class="print-wheel__bar">
+            <button type="button" class="pbtn pbtn--plain" id="v4-prev">← Prejšnja</button>
+            <span class="print-wheel__count" id="v4-wheel-count">01 od 12</span>
+            <button type="button" class="pbtn pbtn--ink" id="v4-next">Naslednja →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. NAPIŠI SVOJO MISEL -->
+      <section class="p-sec" id="moja-misel" aria-labelledby="v4-custom-naslov">
+        <p class="kicker">Tvoj rokopis na foliji</p>
+        <div class="two-col">
+          <div>
+            <h2 id="v4-custom-naslov" data-bind="mojaMisel.naslov"></h2>
+            <p data-bind="mojaMisel.opis"></p>
+            <label class="p-label" for="v4-custom-input">Tvoja misel (do 25 znakov)</label>
+            <div class="p-input-row">
+              <input id="v4-custom-input" type="text" maxlength="25" autocomplete="off">
+              <button type="button" class="p-clear" id="v4-clear-custom" hidden>Počisti</button>
+              <span class="p-count" id="v4-char-count" aria-live="polite">0 / 25</span>
+            </div>
+            <p class="p-small" data-bind="mojaMisel.opomba"></p>
+          </div>
+
+          <div class="wall-plate" aria-live="polite">
+            <div class="wall-plate__inner">
+              <p class="wall-plate__quote" id="v4-custom-output"></p>
+            </div>
+            <span class="wall-plate__cap">Tako zasveti na steni</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. KAJ JE V KOMPLETU -->
+      <section class="p-sec" id="komplet" aria-labelledby="v4-komplet-naslov">
+        <p class="kicker">Vsebina kompleta</p>
+        <div class="two-col">
+          <div>
+            <h2 id="v4-komplet-naslov">Kaj je v škatli</h2>
+            <p data-bind="komplet.uvod"></p>
+            <p class="stamp-note" data-bind="komplet.cenaOznaka"></p>
+            <ul class="print-list" id="v4-kit-list"></ul>
+          </div>
+          <div id="v4-komplet-photo"></div>
+        </div>
+      </section>
+
+      <!-- 6. O NAS -->
+      <section class="p-sec" id="o-naju" aria-labelledby="v4-onas-naslov">
+        <p class="kicker" data-bind="oNas.sola"></p>
+        <div class="two-col">
+          <div id="v4-ekipa-photo"></div>
+          <div>
+            <h2 id="v4-onas-naslov" data-bind="oNas.naslov"></h2>
+            <p class="lead-italic" data-bind="oNas.uvod"></p>
+            <p data-bind="oNas.zgodba"></p>
+            <dl class="authors" id="v4-team"></dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. POGOSTA VPRAŠANJA -->
+      <section class="p-sec" id="vprasanja" aria-labelledby="v4-faq-naslov">
+        <p class="kicker">Pogosta vprašanja</p>
+        <h2 id="v4-faq-naslov">Kratki in pošteni odgovori</h2>
+        <div class="print-faq" id="v4-faq"></div>
+      </section>
+
+      <!-- 8. OBRAZEC -->
+      <section class="p-sec p-sec--last" id="obvesti-me" aria-labelledby="v4-obrazec-naslov">
+        <p class="kicker">Obvestilo ob izidu · [DATUM]</p>
+        <h2 id="v4-obrazec-naslov" data-bind="obrazec.naslov"></h2>
+        <p class="narrow-p" data-bind="obrazec.uvod"></p>
+
+        <form class="print-form" id="v4-form" novalidate>
+          <div class="p-form-row">
+            <div>
+              <label class="p-label" for="v4-ime" data-bind="obrazec.imeLabel"></label>
+              <input id="v4-ime" name="ime" type="text" required autocomplete="given-name">
+            </div>
+            <div>
+              <label class="p-label" for="v4-email" data-bind="obrazec.emailLabel"></label>
+              <input id="v4-email" name="email" type="email" required autocomplete="email">
+            </div>
+          </div>
+
+          <label class="p-check">
+            <input type="checkbox" name="soglasje" required>
+            <span data-bind="obrazec.soglasje"></span>
+          </label>
+
+          <div class="p-actions">
+            <button type="submit" class="pbtn pbtn--ink" data-bind="obrazec.gumb"></button>
+            <span class="p-small" data-bind="obrazec.opombaBrezPovezave"></span>
+          </div>
+
+          <p class="p-status" id="v4-form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- 9. NOGA -->
+    <footer class="colophon">
+      <div>
+        <a class="mg-logo" href="#vrh" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+        <p class="p-small" data-bind="noga.opomba"></p>
+        <p class="p-small" data-bind="noga.kontakt"></p>
+      </div>
+      <div class="colophon__links">
+        <a href="#vrh">↑ Na vrh</a>
+        <a href="./zasebnost.html" data-bind="noga.zasebnostOznaka"></a>
+        <a href="../index.html" data-bind="noga.pregledOznaka"></a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../shared/content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

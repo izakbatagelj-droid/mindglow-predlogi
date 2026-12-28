@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#160F0A">
+  <meta name="description" content="MindGlow — namizni projektor misli v videzu orehovega lesa. Predlog v1: Jutro.">
+  <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+  <title>MindGlow — Jutro (v1)</title>
+  <link rel="stylesheet" href="../shared/fonts/fonts.css">
+  <link rel="stylesheet" href="../shared/brand.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+
+  <header class="site-header" id="vrh">
+    <div class="container header-inner">
+      <a class="mg-logo" href="#vrh" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+      <nav class="site-nav" aria-label="Glavna navigacija">
+        <a href="#kako-deluje">Kako deluje</a>
+        <a href="#misli">Misli</a>
+        <a href="#komplet">Komplet</a>
+        <a href="#o-naju">O naju</a>
+        <a href="#obvesti-me" class="nav-cta">Obvesti me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="vsebina">
+    <!-- 1. UVOD (temna soba pred zoro) -->
+    <section class="band band--night hero" aria-labelledby="hero-naslov">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Namizni projektor misli · SERŠ Maribor</p>
+          <h1 id="hero-naslov">Ena topla misel na steni, preden se začne dan.</h1>
+          <p class="hero-lead" data-bind="znamka.kratekStavek"></p>
+          <div class="hero-actions">
+            <a class="btn btn--gold" href="#misli">Zavrti kolo misli</a>
+            <a class="btn btn--ghost-light" href="#obvesti-me">Obvesti me ob izidu</a>
+          </div>
+          <p class="hero-note" data-bind="znamka.statusRazvoja"></p>
+        </div>
+        <div class="hero-media" id="v1-hero-photo"></div>
+      </div>
+    </section>
+
+    <!-- 2. KAKO DELUJE (3 koraki — prehod iz mraka v zarjo) -->
+    <section class="band band--dusk" id="kako-deluje" aria-labelledby="kako-naslov">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Kako deluje</p>
+          <h2 id="kako-naslov">Trije mirni koraki, brez telefona in brez zaslona.</h2>
+        </div>
+        <ol class="steps-list" id="v1-steps"></ol>
+        <div class="dusk-feature">
+          <div class="dusk-photo" id="v1-projekcija-photo"></div>
+          <aside class="dusk-aside">
+            <p class="eyebrow">Dve legi postavitve</p>
+            <h3>Na steno ali na strop.</h3>
+            <p>Na dveh sprednjih nožicah projektor sveti rahlo navzgor na steno. Če ga obrneš na štiri zadnje nožice, sveti naravnost na strop. Sliko izostriš s potegom projekcijske cevi.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MISLI Z INTERAKTIVNIM KOLESOM (zora) -->
+    <section class="band band--dawn" id="misli" aria-labelledby="misli-naslov">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">12 misli na enem kolesu</p>
+          <h2 id="misli-naslov">Vsako jutro en klik z roko.</h2>
+          <p class="section-sub">Kolo se ustavi z mehkim klikom. Preizkusi ga s klikom na gumb ali s puščicama levo in desno.</p>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wall-preview" aria-live="polite">
+            <div class="wall-glow">
+              <span class="wall-counter" id="v1-wheel-index">01 / 12</span>
+              <p class="wall-quote" id="v1-wheel-quote"></p>
+            </div>
+          </div>
+
+          <div class="wheel-controls">
+            <button type="button" class="dial-shell" id="v1-dial-btn" aria-label="Zavrti kolo za en klik naprej">
+              <div class="dial-rotor" id="v1-dial-rotor">
+                <div class="dial-ticks" id="v1-dial-ticks"></div>
+                <div class="dial-hub"></div>
+              </div>
+              <div class="dial-marker"></div>
+            </button>
+
+            <div class="wheel-buttons" role="group" aria-label="Vrtenje kolesa z mislimi">
+              <button type="button" class="btn btn--outline" id="v1-prev" aria-label="Prejšnja misel">← Prejšnja</button>
+              <button type="button" class="btn btn--gold" id="v1-next" aria-label="Naslednja misel">Zavrti za en klik →</button>
+            </div>
+            <p class="wheel-hint">Deluje tudi s tipkama ← in →, ko je krmilnik v fokusu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NAPIŠI SVOJO MISEL (jutranja svetloba) -->
+    <section class="band band--morning" id="moja-misel" aria-labelledby="moja-misel-naslov">
+      <div class="container custom-grid">
+        <div class="custom-copy">
+          <p class="eyebrow">Tvoj zapis na steni</p>
+          <h2 id="moja-misel-naslov" data-bind="mojaMisel.naslov"></h2>
+          <p class="section-sub" data-bind="mojaMisel.opis"></p>
+          <label class="field-label" for="v1-custom-input">Tvoja misel (največ 25 znakov)</label>
+          <div class="input-row">
+            <input id="v1-custom-input" type="text" maxlength="25" autocomplete="off">
+            <button type="button" class="clear-btn" id="v1-clear-custom" hidden aria-label="Počisti vpis">Počisti</button>
+            <span class="char-count" id="v1-char-count" aria-live="polite">0 / 25</span>
+          </div>
+          <p class="micro-note" data-bind="mojaMisel.opomba"></p>
+        </div>
+
+        <div class="custom-wall" aria-live="polite">
+          <div class="custom-wall__beam">
+            <p class="custom-wall__text" id="v1-custom-output"></p>
+          </div>
+          <span class="custom-wall__caption">Predogled projekcije na steni</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KAJ JE V KOMPLETU (svetlo jutro) -->
+    <section class="band band--day" id="komplet" aria-labelledby="komplet-naslov">
+      <div class="container">
+        <div class="kit-grid">
+          <div>
+            <p class="eyebrow">Komplet za sestavljanje</p>
+            <h2 id="komplet-naslov">Kaj dobiš v škatli</h2>
+            <p class="section-sub" data-bind="komplet.uvod"></p>
+            <p class="price-pill" data-bind="komplet.cenaOznaka"></p>
+            <ul class="kit-list" id="v1-kit-list"></ul>
+          </div>
+          <div class="kit-media" id="v1-komplet-photo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. O NAS -->
+    <section class="band band--day-alt" id="o-naju" aria-labelledby="onas-naslov">
+      <div class="container about-grid">
+        <div class="about-media" id="v1-ekipa-photo"></div>
+        <div class="about-copy">
+          <p class="eyebrow" data-bind="oNas.sola"></p>
+          <h2 id="onas-naslov" data-bind="oNas.naslov"></h2>
+          <p class="about-lead" data-bind="oNas.uvod"></p>
+          <p data-bind="oNas.zgodba"></p>
+          <dl class="team-list" id="v1-team"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. POGOSTA VPRAŠANJA -->
+    <section class="band band--day" id="vprasanja" aria-labelledby="faq-naslov">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="eyebrow">Pogosta vprašanja</p>
+          <h2 id="faq-naslov">Kaj te morda zanima</h2>
+        </div>
+        <div class="faq-list" id="v1-faq"></div>
+      </div>
+    </section>
+
+    <!-- 8. OBRAZEC »OBVESTI ME« -->
+    <section class="band band--day-alt" id="obvesti-me" aria-labelledby="obrazec-naslov">
+      <div class="container narrow">
+        <div class="waitlist-box">
+          <p class="eyebrow">V razvoju · [DATUM]</p>
+          <h2 id="obrazec-naslov" data-bind="obrazec.naslov"></h2>
+          <p class="section-sub" data-bind="obrazec.uvod"></p>
+
+          <form id="v1-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="v1-ime" data-bind="obrazec.imeLabel"></label>
+                <input id="v1-ime" name="ime" type="text" required autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label for="v1-email" data-bind="obrazec.emailLabel"></label>
+                <input id="v1-email" name="email" type="email" required autocomplete="email">
+              </div>
+            </div>
+
+            <label class="checkbox-field">
+              <input type="checkbox" name="soglasje" required>
+              <span data-bind="obrazec.soglasje"></span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--brown" data-bind="obrazec.gumb"></button>
+              <span class="micro-note" data-bind="obrazec.opombaBrezPovezave"></span>
+            </div>
+
+            <p class="form-status" id="v1-form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. NOGA -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="mg-logo" href="#vrh" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+        <p class="footer-meta" data-bind="noga.opomba"></p>
+        <p class="footer-meta" data-bind="noga.kontakt"></p>
+      </div>
+      <div class="footer-links">
+        <a href="#vrh">↑ Na vrh</a>
+        <a href="./zasebnost.html" data-bind="noga.zasebnostOznaka"></a>
+        <a href="../index.html" data-bind="noga.pregledOznaka"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared/content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

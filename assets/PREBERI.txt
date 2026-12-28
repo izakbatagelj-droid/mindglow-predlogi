@@ -1,0 +1,12 @@
+MAPA ZA FOTOGRAFIJE (site/assets/)
+==================================
+
+Ko posnameš fotografije za MindGlow, jih samo shrani v to mapo s spodnjimi imeni.
+Vse 4 verzije strani jih bodo samodejno prikazale namesto praznih okvirov:
+
+1. projektor-omarica.jpg  (razmerje 4:5)   — projektor MindGlow na nočni omarici
+2. projekcija-stena.jpg   (razmerje 16:10) — topla misel projicirana na steno v mraku
+3. komplet-deli.jpg       (razmerje 4:3)   — razstavljen komplet in 2 prazni kolesi na mizi
+4. izak-in-zan.jpg        (razmerje 4:3)   — Izak in Žan ob prototipu v delavnici
+
+Priporočilo: slike stisni na širino 1400–1800 px (JPEG kakovost ~82 %), da se stran hitro nalaga.

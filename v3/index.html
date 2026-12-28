@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F3EC">
+  <meta name="description" content="MindGlow — namizni projektor misli v videzu orehovega lesa. Predlog v3: Delavnica.">
+  <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+  <title>MindGlow — Delavnica (v3)</title>
+  <link rel="stylesheet" href="../shared/fonts/fonts.css">
+  <link rel="stylesheet" href="../shared/brand.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#glavno">Preskoči na navodila</a>
+
+  <header class="manual-header" id="vrh">
+    <div class="sheet header-row">
+      <div class="header-id">
+        <a class="mg-logo" href="#vrh" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+        <span class="doc-code">KOMPLET · NAVODILA IN PREGLED</span>
+      </div>
+      <nav class="manual-nav" aria-label="Kazalo sekcij">
+        <a href="#s-02">02 Delovanje</a>
+        <a href="#s-03">03 Kolo</a>
+        <a href="#s-04">04 Deli</a>
+        <a href="#s-05">05 Tvoja misel</a>
+        <a href="#s-08" class="nav-mark">08 Obvesti me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="glavno" class="sheet">
+    <!-- 01 UVOD -->
+    <section class="m-sec m-hero" id="s-01" aria-labelledby="h-01">
+      <div class="sec-rail">
+        <span class="sec-num">01</span>
+        <span class="sec-tag">UVOD</span>
+      </div>
+      <div class="sec-body hero-cols">
+        <div>
+          <h1 id="h-01">Namizni projektor misli, ki ga sestaviš sam.</h1>
+          <p class="hero-copy" data-bind="znamka.kratekStavek"></p>
+
+          <dl class="spec-strip">
+            <div><dt>Velikost</dt><dd>pribl. 10 × 10 cm</dd></div>
+            <div><dt>Ohišje</dt><dd>v videzu orehovega lesa</dd></div>
+            <div><dt>Sestavljanje</dt><dd>brez lepila in orodja</dd></div>
+            <div><dt>Cena</dt><dd>[CENA] (v razvoju)</dd></div>
+          </dl>
+
+          <div class="btn-row">
+            <a class="mbtn mbtn--solid" href="#s-03">Preizkusi kolo misli</a>
+            <a class="mbtn mbtn--line" href="#s-04">Seznam delov v kompletu</a>
+          </div>
+        </div>
+        <div id="v3-hero-photo"></div>
+      </div>
+    </section>
+
+    <!-- 02 KAKO DELUJE -->
+    <section class="m-sec" id="s-02" aria-labelledby="h-02">
+      <div class="sec-rail">
+        <span class="sec-num">02</span>
+        <span class="sec-tag">DELOVANJE</span>
+      </div>
+      <div class="sec-body">
+        <h2 id="h-02">Kako deluje v 3 korakih</h2>
+        <ol class="manual-steps" id="v3-steps"></ol>
+        <div class="sub-grid">
+          <div class="assembly-box">
+            <p class="box-title">POTEK SESTAVLJANJA (14 OŠTEVILČENIH KORAKOV)</p>
+            <ol class="mini-steps" id="v3-assembly"></ol>
+          </div>
+          <div class="sub-right">
+            <div id="v3-projekcija-photo"></div>
+            <div class="stance-note">
+              <strong>Dve legi postavitve</strong>
+              <span>Stena (na 2 sprednjih nožicah, nagib 6°) ali strop (na 4 zadnjih nožicah). Izostritev s potegom projekcijske cevi na 0,5–2 m.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 KOLO Z MISLIMI -->
+    <section class="m-sec" id="s-03" aria-labelledby="h-03">
+      <div class="sec-rail">
+        <span class="sec-num">03</span>
+        <span class="sec-tag">KOLO · 12 OKENC</span>
+      </div>
+      <div class="sec-body">
+        <h2 id="h-03">Interaktivno kolo z mislimi</h2>
+        <p class="sec-lead">Vsako kolo ima 12 okenc. Zavrti ga za en klik z gumbi, s tipkama ← / → ali klikni neposredno na številko okenca.</p>
+
+        <div class="blueprint-wheel" id="v3-wheel-wrap">
+          <div class="projection-box" aria-live="polite">
+            <div class="proj-head">
+              <span class="proj-meta" id="v3-slot-meta">OKENCE 01 / 12 · KOT 0°</span>
+              <svg class="wheel-svg" id="v3-wheel-svg" viewBox="0 0 100 100" width="56" height="56" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(247,243,236,0.3)" stroke-width="1.5"/>
+                <g id="v3-svg-rotor" transform="rotate(0 50 50)">
+                  <circle cx="50" cy="50" r="10" fill="none" stroke="#E8A33D" stroke-width="1.5"/>
+                  <circle cx="50" cy="14" r="5" fill="#E8A33D"/>
+                  <circle cx="68" cy="19" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="81" cy="32" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="86" cy="50" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="81" cy="68" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="68" cy="81" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="50" cy="86" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="32" cy="81" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="19" cy="68" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="14" cy="50" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="19" cy="32" r="3" fill="rgba(247,243,236,0.4)"/>
+                  <circle cx="32" cy="19" r="3" fill="rgba(247,243,236,0.4)"/>
+                </g>
+                <polygon points="50,1 46,8 54,8" fill="#E8A33D"/>
+              </svg>
+            </div>
+            <p class="proj-text" id="v3-slot-quote"></p>
+            <div class="proj-actions">
+              <button type="button" class="mbtn mbtn--line-light" id="v3-prev">← Prejšnje okence</button>
+              <button type="button" class="mbtn mbtn--gold" id="v3-next">Naslednji klik →</button>
+            </div>
+          </div>
+
+          <div class="slot-grid" id="v3-slot-grid" role="tablist" aria-label="Izbira okenca na kolesu"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 KAJ JE V KOMPLETU -->
+    <section class="m-sec" id="s-04" aria-labelledby="h-04">
+      <div class="sec-rail">
+        <span class="sec-num">04</span>
+        <span class="sec-tag">SEZNAM DELOV</span>
+      </div>
+      <div class="sec-body">
+        <h2 id="h-04">Kaj je v kompletu</h2>
+        <p class="sec-lead" data-bind="komplet.uvod"></p>
+        <div class="parts-layout">
+          <table class="parts-table">
+            <thead>
+              <tr>
+                <th scope="col">Št.</th>
+                <th scope="col">Del kompleta</th>
+                <th scope="col">Opis</th>
+              </tr>
+            </thead>
+            <tbody id="v3-parts-body"></tbody>
+          </table>
+          <div class="parts-aside">
+            <div id="v3-komplet-photo"></div>
+            <p class="aside-note" data-bind="komplet.cenaOznaka"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 NAPIŠI SVOJO MISEL -->
+    <section class="m-sec" id="s-05" aria-labelledby="h-05">
+      <div class="sec-rail">
+        <span class="sec-num">05</span>
+        <span class="sec-tag">PREDLOGA</span>
+      </div>
+      <div class="sec-body custom-manual">
+        <div>
+          <h2 id="h-05" data-bind="mojaMisel.naslov"></h2>
+          <p class="sec-lead" data-bind="mojaMisel.opis"></p>
+          <label class="m-label" for="v3-custom-input">Vpis v okence (do 25 znakov)</label>
+          <div class="m-input-group">
+            <input id="v3-custom-input" type="text" maxlength="25" autocomplete="off">
+            <button type="button" class="m-clear" id="v3-clear-custom" hidden>Počisti</button>
+            <span class="m-counter" id="v3-char-count" aria-live="polite">0 / 25</span>
+          </div>
+          <label class="m-label" for="v3-focus-range">Izostritev projekcijske cevi (<span id="v3-focus-label">ostro</span>)</label>
+          <input id="v3-focus-range" class="focus-slider" type="range" min="-10" max="10" value="0" step="1">
+          <p class="m-note" data-bind="mojaMisel.opomba"></p>
+        </div>
+        <div class="wall-card" aria-live="polite">
+          <span class="wall-card__tag">PROJEKCIJA NA STENO</span>
+          <div class="wall-card__disc">
+            <p class="wall-card__quote" id="v3-custom-output"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 O NAJU -->
+    <section class="m-sec" id="s-06" aria-labelledby="h-06">
+      <div class="sec-rail">
+        <span class="sec-num">06</span>
+        <span class="sec-tag">AVTORJA</span>
+      </div>
+      <div class="sec-body about-manual">
+        <div>
+          <h2 id="h-06" data-bind="oNas.naslov"></h2>
+          <p class="about-intro" data-bind="oNas.uvod"></p>
+          <p data-bind="oNas.zgodba"></p>
+          <dl class="makers-grid" id="v3-team"></dl>
+        </div>
+        <div id="v3-ekipa-photo"></div>
+      </div>
+    </section>
+
+    <!-- 07 POGOSTA VPRAŠANJA -->
+    <section class="m-sec" id="s-07" aria-labelledby="h-07">
+      <div class="sec-rail">
+        <span class="sec-num">07</span>
+        <span class="sec-tag">VPRAŠANJA</span>
+      </div>
+      <div class="sec-body">
+        <h2 id="h-07">Pogosta vprašanja</h2>
+        <div class="manual-faq" id="v3-faq"></div>
+      </div>
+    </section>
+
+    <!-- 08 OBRAZEC -->
+    <section class="m-sec" id="s-08" aria-labelledby="h-08">
+      <div class="sec-rail">
+        <span class="sec-num">08</span>
+        <span class="sec-tag">OBVESTILO · [DATUM]</span>
+      </div>
+      <div class="sec-body">
+        <h2 id="h-08" data-bind="obrazec.naslov"></h2>
+        <p class="sec-lead" data-bind="obrazec.uvod"></p>
+
+        <form class="manual-form" id="v3-form" novalidate>
+          <div class="m-form-grid">
+            <div>
+              <label class="m-label" for="v3-ime" data-bind="obrazec.imeLabel"></label>
+              <input id="v3-ime" name="ime" type="text" required autocomplete="given-name">
+            </div>
+            <div>
+              <label class="m-label" for="v3-email" data-bind="obrazec.emailLabel"></label>
+              <input id="v3-email" name="email" type="email" required autocomplete="email">
+            </div>
+          </div>
+
+          <label class="m-check">
+            <input type="checkbox" name="soglasje" required>
+            <span data-bind="obrazec.soglasje"></span>
+          </label>
+
+          <div class="m-form-actions">
+            <button type="submit" class="mbtn mbtn--solid" data-bind="obrazec.gumb"></button>
+            <span class="m-note" data-bind="obrazec.opombaBrezPovezave"></span>
+          </div>
+
+          <p class="m-status" id="v3-form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="manual-footer">
+    <div class="sheet footer-flex">
+      <div>
+        <a class="mg-logo" href="#vrh" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+        <p class="m-note" data-bind="noga.opomba"></p>
+        <p class="m-note" data-bind="noga.kontakt"></p>
+      </div>
+      <div class="footer-links">
+        <a href="#vrh">↑ Na vrh</a>
+        <a href="./zasebnost.html" data-bind="noga.zasebnostOznaka"></a>
+        <a href="../index.html" data-bind="noga.pregledOznaka"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared/content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

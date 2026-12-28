@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+  <title>Zasebnost — MindGlow (v1)</title>
+  <link rel="stylesheet" href="../shared/fonts/fonts.css">
+  <link rel="stylesheet" href="../shared/brand.css">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    body { background: var(--cream); color: var(--brown); }
+    .site-header { background: var(--cream); color: var(--brown); border-bottom-color: rgba(59,42,30,0.14); }
+    .privacy-main { padding: 3.5rem 0 5rem; }
+    .privacy-item { padding: 1.25rem 0; border-top: 1px solid rgba(59,42,30,0.14); }
+    .privacy-item h2 { font-size: 1.3rem; margin-bottom: 0.45rem; }
+    .privacy-item p { margin: 0; color: var(--brown-mid); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="mg-logo" href="./index.html" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+      <a class="btn btn--brown" href="./index.html">← Nazaj na stran</a>
+    </div>
+  </header>
+  <main class="privacy-main">
+    <div class="container narrow">
+      <p class="eyebrow">MindGlow · Predlog v1</p>
+      <h1 id="p-naslov"></h1>
+      <p class="section-sub" id="p-uvod" style="margin-bottom:2rem"></p>
+      <div id="p-tocke"></div>
+      <p style="margin-top:2rem;font-size:0.9rem"><a href="./index.html" style="color:var(--brown)">← Nazaj na predlog v1</a> · <a href="../index.html" style="color:var(--brown)">Vse 4 predloge</a></p>
+    </div>
+  </main>
+  <script src="../shared/content.js"></script>
+  <script>
+    var z = window.MINDGLOW.zasebnost;
+    document.getElementById("p-naslov").textContent = z.naslov;
+    document.getElementById("p-uvod").textContent = z.uvod;
+    document.getElementById("p-tocke").innerHTML = z.tocke.map(function (t) {
+      return '<section class="privacy-item"><h2>' + t.naslov + '</h2><p>' + t.besedilo + '</p></section>';
+    }).join("");
+  </script>
+</body>
+</html>

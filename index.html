@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F3EC">
+  <meta name="description" content="Pregled štirih različnih predlogov spletne strani za dijaško podjetje MindGlow.">
+  <link rel="icon" href="./shared/favicon.svg" type="image/svg+xml">
+  <title>MindGlow — Pregled 4 predlogov spletne strani</title>
+  <link rel="stylesheet" href="./shared/fonts/fonts.css">
+  <link rel="stylesheet" href="./shared/brand.css">
+  <style>
+    :root {
+      --brown: #3B2A1E;
+      --brown-soft: #5E4A3A;
+      --gold: #E8A33D;
+      --cream: #F7F3EC;
+      --cream-deep: #EDE5D7;
+      --line: rgba(59, 42, 30, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--brown);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2.5rem;
+    }
+    .mg-logo {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 0.75rem;
+    }
+    .lead {
+      max-width: 58ch;
+      color: var(--brown-soft);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      padding: 1.75rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #FBF8F3;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--brown);
+      outline: none;
+    }
+    .card:focus-visible {
+      box-shadow: 0 0 0 3px var(--gold);
+    }
+    .card--dark {
+      background: #1B140E;
+      color: #F7F3EC;
+      border-color: #3B2A1E;
+    }
+    .card--dark .card__desc { color: #D5C8B8; }
+    .card--dark .card__meta { color: var(--gold); }
+    .card--kraft {
+      background: #ECE2D2;
+      border-color: rgba(59, 42, 30, 0.25);
+    }
+    .card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .card__code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .card__swatch {
+      display: inline-flex;
+      gap: 0.3rem;
+    }
+    .card__swatch span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(59, 42, 30, 0.2);
+    }
+    .card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      margin: 0 0 0.6rem;
+      line-height: 1.2;
+    }
+    .card__desc {
+      margin: 0 0 1.4rem;
+      color: var(--brown-soft);
+      font-size: 0.96rem;
+    }
+    .card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding-top: 1rem;
+      border-top: 1px solid currentColor;
+      border-top-color: rgba(128, 100, 75, 0.22);
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--brown-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#predlogi">Preskoči na predloge</a>
+  <div class="wrap">
+    <header>
+      <div class="mg-logo" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</div>
+      <p class="lead">Štirje različni predlogi spletne strani za namizni projektor misli. Vsak ima svojo postavitev, ritem, tipografijo in osrednjo idejo — vsi uporabljajo skupna besedila iz <code>shared/content.js</code>.</p>
+    </header>
+
+    <main id="predlogi" class="grid">
+      <a class="card" href="./v1/index.html">
+        <div>
+          <div class="card__top">
+            <span class="card__code">v1 · Prehod</span>
+            <span class="card__swatch" aria-hidden="true">
+              <span style="background:#1A120C"></span>
+              <span style="background:#E8A33D"></span>
+              <span style="background:#F7F3EC"></span>
+            </span>
+          </div>
+          <h2>Jutro</h2>
+          <p class="card__desc">Stran se začne v mirni temni sobi z zlatim žarkom in se med drsenjem počasi prelije v svetlo, toplo jutro.</p>
+        </div>
+        <div class="card__meta">
+          <span>Odpri predlog v1</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="card card--dark" href="./v2/index.html">
+        <div>
+          <div class="card__top">
+            <span class="card__code">v2 · Projekcija</span>
+            <span class="card__swatch" aria-hidden="true">
+              <span style="background:#140E0A"></span>
+              <span style="background:#E8A33D"></span>
+              <span style="background:#3B2A1E"></span>
+            </span>
+          </div>
+          <h2>Soba</h2>
+          <p class="card__desc">Ves zaslon je temna stena s toplim krogom svetlobe. Kolo z mislimi zavrtiš s klikom, potegom ali tipko, svojo misel pa projiciraš kar na steno.</p>
+        </div>
+        <div class="card__meta">
+          <span>Odpri predlog v2</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="card" href="./v3/index.html">
+        <div>
+          <div class="card__top">
+            <span class="card__code">v3 · Navodila</span>
+            <span class="card__swatch" aria-hidden="true">
+              <span style="background:#F7F3EC"></span>
+              <span style="background:#3B2A1E"></span>
+              <span style="background:#E8A33D"></span>
+            </span>
+          </div>
+          <h2>Delavnica</h2>
+          <p class="card__desc">Slog natančnih navodil za sestavljanje: oštevilčeni deli, tehnična mreža, koraki na klik ter veliko reda in praznega prostora.</p>
+        </div>
+        <div class="card__meta">
+          <span>Odpri predlog v3</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="card card--kraft" href="./v4/index.html">
+        <div>
+          <div class="card__top">
+            <span class="card__code">v4 · Tiskovina</span>
+            <span class="card__swatch" aria-hidden="true">
+              <span style="background:#ECE2D2"></span>
+              <span style="background:#3B2A1E"></span>
+              <span style="background:#E8A33D"></span>
+            </span>
+          </div>
+          <h2>Papir</h2>
+          <p class="card__desc">Topla tiskovina na kraft papirju z veliko knjižno tipografijo, mirnimi črtami in skoraj brez učinkov.</p>
+        </div>
+        <div class="card__meta">
+          <span>Odpri predlog v4</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      <span>MindGlow · SERŠ Maribor (JA Slovenija) · Predlogi za pregled</span>
+      <span>Brez piškotkov in sledilnikov · Lokalne pisave</span>
+    </footer>
+  </div>
+</body>
+</html>

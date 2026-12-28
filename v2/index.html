@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#140E0A">
+  <meta name="description" content="MindGlow — namizni projektor misli v videzu orehovega lesa. Predlog v2: Soba.">
+  <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+  <title>MindGlow — Soba (v2)</title>
+  <link rel="stylesheet" href="../shared/fonts/fonts.css">
+  <link rel="stylesheet" href="../shared/brand.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#stena">Preskoči na projekcijo</a>
+
+  <header class="room-header" id="vrh">
+    <div class="room-bar">
+      <a class="mg-logo" href="#vrh" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+      <nav class="room-nav" aria-label="Glavna navigacija">
+        <a href="#kako-deluje">Kako deluje</a>
+        <a href="#moja-misel">Tvoja misel</a>
+        <a href="#komplet">Komplet</a>
+        <a href="#o-naju">O naju</a>
+        <a href="#obvesti-me" class="room-cta">Obvesti me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1 & 3. UVOD + VES ZASLON TEMNA STENA S KOLESOM -->
+    <section class="wall-hero" id="stena" aria-labelledby="v2-hero-naslov">
+      <div class="wall-stage" id="v2-wall-stage" tabindex="0" role="region" aria-label="Interaktivna stena s kolesom misli. Klikni, potegni ali uporabi puščici levo in desno.">
+        <div class="spotlight" id="v2-spotlight">
+          <span class="spotlight__num" id="v2-index">01 / 12</span>
+          <p class="spotlight__quote" id="v2-quote" aria-live="polite"></p>
+          <span class="spotlight__cue">Klikni, potegni ali pritisni →</span>
+        </div>
+
+        <!-- Mehanski rob kolesa na dnu zaslona -->
+        <div class="wheel-rim" aria-hidden="true">
+          <div class="wheel-rim__notches" id="v2-notches"></div>
+        </div>
+      </div>
+
+      <div class="wall-footer-bar">
+        <div class="wall-intro">
+          <h1 id="v2-hero-naslov" class="wall-title">Projektor misli za miren začetek dneva.</h1>
+          <p class="wall-desc" data-bind="znamka.kratekStavek"></p>
+        </div>
+
+        <div class="wall-actions">
+          <div class="wall-btns" role="group" aria-label="Vrtenje kolesa">
+            <button type="button" class="rbtn rbtn--ghost" id="v2-prev" aria-label="Prejšnja misel">← Prejšnja</button>
+            <button type="button" class="rbtn rbtn--gold" id="v2-next" aria-label="Naslednja misel">En klik naprej →</button>
+          </div>
+          <a class="scroll-cue" href="#kako-deluje">Spoznaj MindGlow ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NAPIŠI SVOJO MISEL NA STENO -->
+    <section class="room-section room-section--elevated" id="moja-misel" aria-labelledby="v2-custom-naslov">
+      <div class="container">
+        <div class="custom-split">
+          <div>
+            <p class="mono-label">Preizkus projekcije</p>
+            <h2 id="v2-custom-naslov" data-bind="mojaMisel.naslov"></h2>
+            <p class="muted" data-bind="mojaMisel.opis"></p>
+            <label class="input-label" for="v2-custom-input">Besedilo za steno (do 25 znakov)</label>
+            <div class="custom-input-wrap">
+              <input id="v2-custom-input" type="text" maxlength="25" autocomplete="off">
+              <span class="mono-count" id="v2-char-count" aria-live="polite">0 / 25</span>
+            </div>
+            <p class="tiny-note" data-bind="mojaMisel.opomba"></p>
+          </div>
+
+          <div class="mini-wall" aria-live="polite">
+            <div class="mini-wall__circle">
+              <p class="mini-wall__text" id="v2-custom-output"></p>
+            </div>
+            <button type="button" class="rbtn rbtn--ghost" id="v2-project-main">Posveti na glavno steno ↑</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KAKO DELUJE (3 koraki) -->
+    <section class="room-section" id="kako-deluje" aria-labelledby="v2-kako-naslov">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <p class="mono-label">Kako deluje</p>
+            <h2 id="v2-kako-naslov">Brez telefona, aplikacije in zaslona.</h2>
+          </div>
+          <p class="muted" data-bind="znamka.statusRazvoja"></p>
+        </div>
+
+        <ol class="room-steps" id="v2-steps"></ol>
+
+        <div class="photo-row">
+          <div id="v2-hero-photo"></div>
+          <div id="v2-projekcija-photo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KAJ JE V KOMPLETU -->
+    <section class="room-section room-section--walnut" id="komplet" aria-labelledby="v2-komplet-naslov">
+      <div class="container">
+        <div class="kit-layout">
+          <div>
+            <p class="mono-label">Vsebina škatle · [CENA]</p>
+            <h2 id="v2-komplet-naslov">Kaj je v kompletu</h2>
+            <p class="muted" data-bind="komplet.uvod"></p>
+            <ul class="room-kit-list" id="v2-kit-list"></ul>
+          </div>
+          <div id="v2-komplet-photo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. O NAS -->
+    <section class="room-section" id="o-naju" aria-labelledby="v2-onas-naslov">
+      <div class="container">
+        <div class="about-layout">
+          <div id="v2-ekipa-photo"></div>
+          <div>
+            <p class="mono-label" data-bind="oNas.sola"></p>
+            <h2 id="v2-onas-naslov" data-bind="oNas.naslov"></h2>
+            <p class="lead-light" data-bind="oNas.uvod"></p>
+            <p class="muted" data-bind="oNas.zgodba"></p>
+            <dl class="room-team" id="v2-team"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. POGOSTA VPRAŠANJA -->
+    <section class="room-section room-section--elevated" id="vprasanja" aria-labelledby="v2-faq-naslov">
+      <div class="container narrow">
+        <p class="mono-label">Vprašanja in odgovori</p>
+        <h2 id="v2-faq-naslov">Pogosta vprašanja</h2>
+        <div class="room-faq" id="v2-faq"></div>
+      </div>
+    </section>
+
+    <!-- 8. OBRAZEC »OBVESTI ME« -->
+    <section class="room-section" id="obvesti-me" aria-labelledby="v2-obrazec-naslov">
+      <div class="container narrow">
+        <div class="room-form-card">
+          <p class="mono-label">Obvestilo ob začetku prodaje · [DATUM]</p>
+          <h2 id="v2-obrazec-naslov" data-bind="obrazec.naslov"></h2>
+          <p class="muted" data-bind="obrazec.uvod"></p>
+
+          <form id="v2-form" novalidate>
+            <div class="form-grid">
+              <div>
+                <label class="input-label" for="v2-ime" data-bind="obrazec.imeLabel"></label>
+                <input id="v2-ime" name="ime" type="text" required autocomplete="given-name">
+              </div>
+              <div>
+                <label class="input-label" for="v2-email" data-bind="obrazec.emailLabel"></label>
+                <input id="v2-email" name="email" type="email" required autocomplete="email">
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" name="soglasje" required>
+              <span data-bind="obrazec.soglasje"></span>
+            </label>
+
+            <div class="form-bottom">
+              <button type="submit" class="rbtn rbtn--gold" data-bind="obrazec.gumb"></button>
+              <span class="tiny-note" data-bind="obrazec.opombaBrezPovezave"></span>
+            </div>
+
+            <p class="form-msg" id="v2-form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. NOGA -->
+  <footer class="room-footer">
+    <div class="container footer-row">
+      <div>
+        <a class="mg-logo" href="#vrh" aria-label="MindGlow">M<span class="mg-i" aria-hidden="true">ı</span>ndGlow</a>
+        <p class="tiny-note" data-bind="noga.opomba"></p>
+        <p class="tiny-note" data-bind="noga.kontakt"></p>
+      </div>
+      <div class="footer-nav">
+        <a href="#vrh">↑ Na vrh</a>
+        <a href="./zasebnost.html" data-bind="noga.zasebnostOznaka"></a>
+        <a href="../index.html" data-bind="noga.pregledOznaka"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared/content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
